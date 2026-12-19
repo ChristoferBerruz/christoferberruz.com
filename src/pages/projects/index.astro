@@ -1,0 +1,18 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import EntryRow from '../../components/EntryRow.astro';
+import { listEntries } from '../../lib/content';
+
+const entries = await listEntries('projects');
+---
+
+<SiteLayout title="Projects" description="Selected engineering and research projects by Christofer W. Berruz Chungata." section="projects">
+  <header class="page-intro">
+    <h1>Projects</h1>
+  </header>
+  {entries.length > 0 && (
+    <ul class="entry-list" role="list">
+      {entries.map((entry) => <EntryRow entry={entry} />)}
+    </ul>
+  )}
+</SiteLayout>

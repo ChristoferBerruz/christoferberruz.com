@@ -1,0 +1,11 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { sitePath } from '../lib/content';
+---
+
+<SiteLayout title="Page not found" noindex>
+  <div class="page-intro">
+    <h1>Page not found</h1>
+    <a href={sitePath()}>Back to the homepage</a>
+  </div>
+</SiteLayout>

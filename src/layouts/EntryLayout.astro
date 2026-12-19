@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SiteLayout from './SiteLayout.astro';
+import { sitePath } from '../lib/content';
+
+interface Props {
+  entry: CollectionEntry<'projects' | 'writing'>;
+}
+
+const { entry } = Astro.props;
+const { title, description } = entry.data;
+const section = entry.collection;
+const label = section === 'projects' ? 'Projects' : 'Writing';
+const displayDate = entry.collection === 'projects' ? String(entry.data.year) :
+  new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(entry.data.date);
+const dateValue = entry.collection === 'projects' ? displayDate : entry.data.date.toISOString().slice(0, 10);
+---
+
+<SiteLayout title={title} description={description} section={section}>
+  <article class="content-page">
+    <a class="back-link" href={sitePath(`${section}/`)}>← {label}</a>
+    <header class="page-intro">
+      <time datetime={dateValue}>{displayDate}</time>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</SiteLayout>

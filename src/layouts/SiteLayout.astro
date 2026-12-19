@@ -1,0 +1,57 @@
+---
+import '@fontsource-variable/atkinson-hyperlegible-next';
+import '../styles/site.css';
+import { sitePath } from '../lib/content';
+
+interface Props {
+  title?: string;
+  description?: string;
+  section?: 'work-experience' | 'projects' | 'writing' | 'about';
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = 'Christofer W. Berruz Chungata writes about machine learning and the infrastructure that keeps it running.',
+  section,
+  noindex = false,
+} = Astro.props;
+const siteName = 'Christofer W. Berruz Chungata';
+const pageTitle = title ? `${title} | ${siteName}` : siteName;
+const navigation = [
+  { label: 'Work Experience', path: 'work-experience' },
+  { label: 'Projects', path: 'projects' },
+  { label: 'Writing', path: 'writing' },
+  { label: 'About', path: 'about' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    )}
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href={sitePath()} aria-label={`CWBC — ${siteName}, home`}>CWBC</a>
+      <nav aria-label="Main navigation">
+        {navigation.map(({ label, path }) => (
+          <a href={sitePath(`${path}/`)} aria-current={section === path ? (title === label ? 'page' : 'true') : undefined}>{label}</a>
+        ))}
+        <a href="https://github.com/ChristoferBerruz">GitHub</a>
+      </nav>
+    </header>
+    <main class:list={["site-main", { homepage: Astro.url.pathname === sitePath() }]} id="main" tabindex="-1">
+      <slot />
+    </main>
+  </body>
+</html>

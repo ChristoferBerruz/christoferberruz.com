@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { sitePath } from '../lib/content';
+
+interface Props {
+  entry: CollectionEntry<'projects' | 'writing'>;
+}
+
+const { entry } = Astro.props;
+const { title, description } = entry.data;
+const year = entry.collection === 'projects' ? entry.data.year : entry.data.date.getUTCFullYear();
+---
+
+<li class="entry-row">
+  <div>
+    <h2><a href={sitePath(`${entry.collection}/${entry.id}/`)}>{title}</a></h2>
+    <p>{description}</p>
+  </div>
+  <time datetime={String(year)}>{year}</time>
+</li>

@@ -1,0 +1,18 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { sitePath } from '../lib/content';
+---
+
+<SiteLayout>
+  <header class="home-intro">
+    <h1>Christofer W.<br />Berruz Chungata</h1>
+    <p>Machine learning systems and developer infrastructure.</p>
+  </header>
+  <figure class="panorama">
+    <figcaption>
+      Grand Canyon, South Rim
+      <p><dfn>sublime</dfn> — so vast or beautiful that it inspires awe.</p>
+    </figcaption>
+    <img src={sitePath('south-rim.svg')} alt="Layered blue cliffs receding across the Grand Canyon" />
+  </figure>
+</SiteLayout>

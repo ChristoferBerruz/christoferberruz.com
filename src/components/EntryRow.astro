@@ -11,7 +11,7 @@ const { title, description } = entry.data;
 const year = entry.collection === 'projects' ? entry.data.year : entry.data.date.getUTCFullYear();
 ---
 
-<li class="entry-row">
+<li class="entry-row" class:list={{ standalone: entry.collection === 'projects' && entry.data.repository }}>
   <div>
     <h2><a href={sitePath(`${entry.collection}/${entry.id}/`)}>{title}</a></h2>
     <p>{description}</p>

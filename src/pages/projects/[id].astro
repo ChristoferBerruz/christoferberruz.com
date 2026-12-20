@@ -1,11 +1,15 @@
 ---
+import { readFile } from 'node:fs/promises';
 import { render, type CollectionEntry } from 'astro:content';
 import EntryLayout from '../../layouts/EntryLayout.astro';
 import { listEntries } from '../../lib/content';
 
 export async function getStaticPaths() {
   const entries = await listEntries('projects');
-  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+  // Pages serves the app's public index.html directly. Astro dev needs a directory route.
+  return entries
+    .filter((entry) => import.meta.env.DEV || !entry.data.repository)
+    .map((entry) => ({ params: { id: entry.id }, props: { entry } }));
 }
 
 interface Props {
@@ -13,6 +17,11 @@ interface Props {
 }
 
 const { entry } = Astro.props;
+if (entry.data.repository) {
+  const html = await readFile(`public/projects/${entry.id}/index.html`, 'utf8');
+  return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
+
 const { Content } = await render(entry);
 ---
 

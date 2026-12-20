@@ -4,3 +4,7 @@ dist/
 .env
 .env.*
 .DS_Store
+
+# Static apps installed from release archives
+/public/projects/
+/.project-build-*/

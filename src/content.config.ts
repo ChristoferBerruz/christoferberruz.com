@@ -10,7 +10,13 @@ const fields = {
 export const collections = {
   projects: defineCollection({
     loader: glob({ pattern: '*.md', base: './src/content/projects' }),
-    schema: z.object({ ...fields, year: z.number().int().min(1000).max(9999) }),
+    schema: z.object({
+      ...fields,
+      year: z.number().int().min(1000).max(9999),
+      repository: z.string().optional(),
+      asset: z.string().optional(),
+      release: z.string().optional(),
+    }),
   }),
   writing: defineCollection({
     loader: glob({ pattern: '*.md', base: './src/content/writing' }),

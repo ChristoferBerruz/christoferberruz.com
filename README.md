@@ -20,6 +20,25 @@ Open `http://localhost:4321/christoferberruz.com/`. Use `npm run build` to gener
 - The file name becomes the page slug. Update `src/pages/about.astro` for your bio and personal interests.
 - Update `src/content/resume.md` when your résumé changes.
 
+## Publish Bingo Crusher
+
+In `ChristoferBerruz/bingo-crusherv2`, choose **Actions → Publish Bingo Crusher → Run workflow** on `main`. This builds and tests the game, attaches `dist.zip` to a private release, then requests a website deployment. Pushing game code alone does nothing. Website deployments reuse the latest published release.
+
+Set up these fine-grained tokens as repository Actions secrets before the first release. Scope each token to the single repository it accesses.
+
+| Secret | Store in | Access |
+| --- | --- | --- |
+| `PROJECT_RELEASES_TOKEN` | christoferberruz.com | bingo-crusherv2, Contents read |
+| `WEBSITE_DISPATCH_TOKEN` | bingo-crusherv2 | christoferberruz.com, Actions read and write |
+
+Publish the first game release before deploying the website integration. If the release succeeds but the deployment request fails, run the website workflow manually. The website sync step fails if a required archive cannot be downloaded, leaving the existing deployment in place.
+
+### Preview project apps
+
+Run `npm run sync:projects` before starting Astro with an authenticated GitHub CLI and `unzip`. For an offline preview, put the ZIP at `/path/to/archives/bingo-crusher/dist.zip` and run `npm run sync:projects -- /path/to/archives`. Unsynced apps are hidden locally. Generated files in `public/projects/` stay out of Git.
+
+For another app, follow `src/content/projects/bingo-crusher.md`. Supply a repository, ZIP asset name and release tag or `latest`. Package the contents of the build directory with a root `index.html` and relative asset paths. The entire listing opens the app at `/projects/<slug>/`. Only include files intended for public access. The app runs on the website’s origin.
+
 ## Deploy
 
 1. In the GitHub repository, open **Settings → Pages** and choose **GitHub Actions** as the source.

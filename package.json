@@ -8,11 +8,15 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "sync:projects": "node scripts/sync-projects.mjs",
     "build": "astro build",
     "preview": "astro preview"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
     "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
   }
 }

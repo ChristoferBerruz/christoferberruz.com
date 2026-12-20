@@ -19,6 +19,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Install released project sites
+        run: npm run sync:projects
+        env:
+          GH_TOKEN: ${{ secrets.PROJECT_RELEASES_TOKEN }}
       - uses: withastro/action@v6
         with:
           node-version: 24

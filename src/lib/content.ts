@@ -1,8 +1,12 @@
+import { existsSync } from 'node:fs';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export async function listEntries<Section extends 'projects' | 'writing'>(section: Section) {
   const entries = await getCollection(section);
-  return entries.sort((a, b) => entryTimestamp(b) - entryTimestamp(a));
+  return entries
+    .filter((entry) => entry.collection !== 'projects' || !entry.data.repository ||
+      existsSync(`public/projects/${entry.id}/index.html`))
+    .sort((a, b) => entryTimestamp(b) - entryTimestamp(a));
 }
 
 function entryTimestamp(entry: CollectionEntry<'projects' | 'writing'>) {

@@ -200,6 +200,16 @@ h1 {
   gap: 1rem;
 }
 
+.entry-row.standalone {
+  position: relative;
+}
+
+.entry-row.standalone a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
 .entry-row + .entry-row {
   margin-block-start: 1.35rem;
 }
